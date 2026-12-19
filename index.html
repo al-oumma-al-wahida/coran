@@ -232,7 +232,7 @@ const ghaybOf=m=>imgsOf(m).map(i=>i.cap).find(Boolean);
 function verses(refs){return (refs||[]).map(r=>{const m=/^(\d+):(\d+)(?:-(\d+))?/.exec(r);if(!m)return'';const s=+m[1],a=+m[2],b=Math.min(+(m[3]||m[2]),a+9);
  const ar=[],tr=[];for(let i=a;i<=b;i++){const t=QAR[s-1]&&QAR[s-1][i-1];if(t==null)continue;ar.push(t+' '+AD(i));tr.push(TR?(TR[s-1]||[])[i-1]||'':'')}
  if(!ar.length)return'';const more=+(m[3]||0)>b?' …':'';
- return `<div class="v"><p class="q">${E(ar.join(' '))}${more}</p><p class="tr">${TR?`<span dir="auto">« ${E(tr.join(' '))}${more} »</span> `:''}<span class="ref">(${E(SN(SUR[s-1]))}, ${E(r)})</span> <button type="button" class="pl" data-s="${s}" data-a="${a}" data-b="${b}" aria-label="${E(tt('listen'))}">${IC_P}</button></p></div>`}).join('')}
+ return `<div class="v"><p class="q">﴿${E(ar.join(' '))}${more}﴾</p><p class="tr">${TR?`<span dir="auto">« ${E(tr.join(' '))}${more} »</span> `:''}<span class="ref">(${E(SN(SUR[s-1]))}, ${E(r)})</span> <button type="button" class="pl" data-s="${s}" data-a="${a}" data-b="${b}" aria-label="${E(tt('listen'))}">${IC_P}</button></p></div>`}).join('')}
 const SN=s=>PR.ui==='ar'?s.ar:s.lat;
 const LN=id=>(LG.ui.find(x=>x.id===id)||{}).name||id;
 const tfName=e=>e.name==='mukhtasar'?tt('tf_name'):e.name;
